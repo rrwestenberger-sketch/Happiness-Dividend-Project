@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Happiness Dividend Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="The Happiness Dividend Project – a global social-economic experiment testing whether money can truly buy happiness."
+  />
+  <style>
+    :root {
+      --primary: #d95f45;
+      --primary-soft: #ffe8dc;
+      --accent: #f4a261;
+      --bg: #f6f3f2;
+      --text: #3a2f2a;
+      --card-bg: #ffffff;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: linear-gradient(135deg, #f6b26b, #e76f51);
+      color: #ffffff;
+      padding: 20px 12px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    header .inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      max-width: 520px;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .logo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    header p.subtitle {
+      margin: 4px 0 0;
+      max-width: 620px;
+      font-size: 0.98rem;
+      opacity: 0.96;
+    }
+
+    .header-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .donate-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background-color: #ffd166;
+      color: #5a3310;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .donate-btn:hover {
+      background-color: #ffb703;
+      text-decoration: none;
+    }
+
+    .donate-note {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 26px auto 40px;
+      padding: 0 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .quote-box {
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+      margin: 12px 0 14px;
+      font-style: italic;
+      font-size: 0.94rem;
+    }
+
+    .section-title {
+      margin: 20px 0 8px;
+      font-size: 1.08rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .steps {
+      list-style: decimal;
+      padding-left: 18px;
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .steps li { margin-bottom: 6px; }
+
+    .metrics-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+    }
+
+    .metrics-list li {
+      margin-bottom: 6px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .metrics-label {
+      font-weight: 600;
+      min-width: 90px;
+    }
+
+    .impact-flow {
+      margin-top: 6px;
+      padding: 9px 11px;
+      background: #fff7f1;
+      border-radius: var(--radius);
+      border: 1px dashed #f2c3a3;
+      font-size: 0.9rem;
+    }
+
+    .impact-flow-step {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 3px 0;
+    }
+
+    .impact-bullet {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #e76f51;
+      flex-shrink: 0;
+    }
+
+    .tiers-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .tiers-table th,
+    .tiers-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #f0e0d8;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .tiers-table th {
+      background-color: #ffe8dc;
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tier-label {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin-top: 3px;
+      background: #fff7f1;
+    }
+
+    .cta-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius);
+      background-color: #fff7f1;
+      border: 1px solid #f2c3a3;
+      font-size: 0.92rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background-color: #e76f51;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover { background-color: #d45739; }
+
+    .support-section {
+      margin-top: 26px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: #fff1da;
+      border: 1px solid #f2c3a3;
+      box-shadow: var(--shadow);
+      font-size: 0.96rem;
+    }
+
+    .support-section h2 {
+      margin-top: 0;
+      color: #c3503a;
+      font-size: 1.15rem;
+    }
+
+    .support-btn-wrap {
+      margin-top: 10px;
+    }
+
+    .support-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background-color: #ffb703;
+      color: #5a3310;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    .support-btn:hover {
+      background-color: #fb8500;
+      text-decoration: none;
+    }
+
+    .contact {
+      margin-top: 6px;
+      font-size: 0.93rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6f5a50;
+      padding: 14px 8px 20px;
+    }
+
+    @media (max-width: 800px) {
+      header .inner { padding: 0 6px; }
+      main { padding: 0 10px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 16px 14px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="The Happiness Dividend Project minimal warm logo" />
+      </div>
+      <p class="subtitle">
+        A global social-economic experiment following the real story of an impoverished, disabled family to understand what money can — and cannot — do for human happiness.
+      </p>
+      <div class="header-cta">
+        <a class="donate-btn" href="https://gofund.me/1d80d2203" target="_blank" rel="noopener noreferrer">
+          ♥ Support the Family on GoFundMe
+        </a>
+        <div class="donate-note">
+          Your contribution helps fund housing, healthcare, and stability for a real family in need.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid">
+      <!-- LEFT COLUMN -->
+      <section class="card">
+        <span class="pill">About the Project</span>
+        <h2>Purpose &amp; Hypothesis</h2>
+        <p>
+          Despite unprecedented global wealth, many people still feel stressed, isolated, or unfulfilled.
+          <strong>The Happiness Dividend Project</strong> asks a simple question: does money itself create happiness,
+          or are compassion, security, and shared purpose more powerful?
+        </p>
+
+        <div class="quote-box">
+          <strong>Hypothesis:</strong><br />
+          “Money alone cannot buy happiness — but generosity and shared humanity can.”
+        </div>
+
+        <p>
+          The study centers on an <strong>impoverished, disabled family</strong> living below the poverty line.
+          By tracking their journey before, during, and after targeted support, we measure how financial
+          and in-kind aid affects happiness, stress, and long-term stability.
+        </p>
+
+        <h3 class="section-title">How the Experiment Works</h3>
+        <ol class="steps">
+          <li><strong>Baseline:</strong> Document the family’s living conditions, stress levels, and happiness using established survey tools.</li>
+          <li><strong>Intervention:</strong> Provide financial and in-kind support (housing repairs, healthcare, debt relief, accessibility, etc.).</li>
+          <li><strong>Observation:</strong> Track changes in emotional well-being and daily life over the following weeks.</li>
+          <li><strong>Publication:</strong> Release anonymized, open-access findings in a public report:
+            <em>“Can Money Buy Happiness? Insights from a Global Giving Experiment.”</em>
+          </li>
+        </ol>
+
+        <h3 class="section-title">What We Measure</h3>
+        <ul class="metrics-list">
+          <li>
+            <span class="metrics-label">Happiness:</span>
+            <span>Self-reported joy and life satisfaction over time.</span>
+          </li>
+          <li>
+            <span class="metrics-label">Stress:</span>
+            <span>Perceived anxiety and financial strain.</span>
+          </li>
+          <li>
+            <span class="metrics-label">Stability:</span>
+            <span>Housing safety, health access, and daily comfort.</span>
+          </li>
+          <li>
+            <span class="metrics-label">Connection:</span>
+            <span>Changes in social ties, confidence, and outlook.</span>
+          </li>
+        </ul>
+
+        <h3 class="section-title">Impact Flow (Infographic Concept)</h3>
+        <div class="impact-flow">
+          <div class="impact-flow-step">
+            <div class="impact-bullet"></div>
+            <div><strong>Global Sponsors</strong> contribute funds and in-kind support.</div>
+          </div>
+          <div class="impact-flow-step">
+            <div class="impact-bullet"></div>
+            <div><strong>The Family</strong> receives targeted relief for housing, health, and basic needs.</div>
+          </div>
+          <div class="impact-flow-step">
+            <div class="impact-bullet"></div>
+            <div><strong>Researchers</strong> track changes in happiness, stress, and stability.</div>
+          </div>
+          <div class="impact-flow-step">
+            <div class="impact-bullet"></div>
+            <div><strong>Public Findings</strong> are shared openly so anyone can learn from the results.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <aside class="card">
+        <span class="pill">Partner With Us</span>
+        <h2>Donor-Tier Partnership Levels</h2>
+        <p style="margin-top:0;">
+          Organizations, foundations, and individual philanthropists from around the world are invited to
+          participate as partners in this study.
+        </p>
+
+        <table class="tiers-table">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Contribution (USD)</th>
+              <th>Recognition &amp; Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="tier-label">🟤 Bronze Partner</div>
+                <div class="badge">Entry-level support</div>
+              </td>
+              <td>$100 – $999</td>
+              <td>
+                Name listed on the project site and a digital certificate of thanks.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="tier-label">⚪ Silver Partner</div>
+                <div class="badge">Growing impact</div>
+              </td>
+              <td>$1,000 – $4,999</td>
+              <td>
+                Bronze perks, plus logo in the published report and access to summary data.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="tier-label">🟡 Gold Partner</div>
+                <div class="badge">Major partner</div>
+              </td>
+              <td>$5,000 – $19,999</td>
+              <td>
+                Silver perks, plus a feature in the global press kit and invitation to a virtual presentation of the findings.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="tier-label">🔵 Platinum Partner</div>
+                <div class="badge">Lead sponsor</div>
+              </td>
+              <td>$20,000+</td>
+              <td>
+                Gold perks, plus a personalized impact brief and co-sponsorship credit in the final report and presentations.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="section-title">Transparency &amp; Ethics</h3>
+        <p style="font-size:0.92rem;">
+          100% of partner support is directed toward the selected family and project operations.
+          No personal profit is taken. Financial flows and outcomes are documented and shared in anonymized form.
+          The family’s privacy is protected unless explicit consent is granted.
+        </p>
+
+        <div class="cta-box">
+          <strong>Interested in partnering, sponsoring, or sharing resources?</strong>
+          <p style="margin:5px 0 0; font-size:0.92rem;">
+            We welcome corporate social responsibility teams, nonprofits, academic researchers, and individual donors
+            who want to help test what money can — and cannot — do for human happiness.
+          </p>
+          <a class="cta-btn" href="mailto:rrwestenberger@gmail.com?subject=Happiness%20Dividend%20Global%20Sponsorship%20Inquiry">
+            Email the Project Lead
+          </a>
+        </div>
+
+        <div class="section-title" style="margin-top:16px;">Contact</div>
+        <div class="contact">
+          <strong>Project Lead:</strong> R. W.<br />
+          <strong>Email:</strong>
+          <a href="mailto:rrwestenberger@gmail.com">rrwestenberger@gmail.com</a><br />
+          <strong>Suggested subject line:</strong> “Happiness Dividend Global Sponsorship Inquiry”
+        </div>
+      </aside>
+    </section>
+
+    <section class="support-section">
+      <h2>Support This Family Directly</h2>
+      <p>
+        In addition to corporate and research partnerships, individuals can support this project and the featured family
+        directly through GoFundMe. Every contribution helps provide safer housing, medical care, and a more stable life
+        while contributing to real-world data on how financial support affects happiness.
+      </p>
+      <div class="support-btn-wrap">
+        <a class="support-btn" href="https://gofund.me/1d80d2203" target="_blank" rel="noopener noreferrer">
+          Donate via GoFundMe
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> The Happiness Dividend Project. Created by R. W.
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
